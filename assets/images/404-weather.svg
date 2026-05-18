@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="No weather data illustration">
+  <defs>
+    <linearGradient id="bg404" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a1c4fd"/>
+      <stop offset="100%" stop-color="#c2e9fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="24" fill="url(#bg404)" opacity="0.25"/>
+  <!-- Cloud -->
+  <path d="M120 170c-22 0-40-18-40-40s18-40 40-40c6 0 12 1 17 4 8-20 27-34 50-34 29 0 53 24 53 53 0 3 0 5-1 8 17 3 30 18 30 36 0 20-16 36-36 36H120z"
+        fill="#ffffff"/>
+  <!-- Sad face on cloud -->
+  <circle cx="170" cy="150" r="5" fill="#3a4a63"/>
+  <circle cx="220" cy="150" r="5" fill="#3a4a63"/>
+  <path d="M170 175 Q195 158 220 175" stroke="#3a4a63" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Rain drops -->
+  <path d="M140 210 l-6 14" stroke="#4ea1ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M170 220 l-6 14" stroke="#4ea1ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M200 215 l-6 14" stroke="#4ea1ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M230 220 l-6 14" stroke="#4ea1ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M260 210 l-6 14" stroke="#4ea1ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- 404 text -->
+  <text x="200" y="280" font-family="Poppins, Inter, sans-serif" font-weight="700"
+        font-size="28" fill="#3a4a63" text-anchor="middle">404 · No Weather Found</text>
+</svg>

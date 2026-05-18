@@ -1,0 +1,355 @@
+/* ============================================
+   SkyCast – Weather App
+   Modern Glassmorphism UI · Responsive Design
+   ============================================ */
+
+:root {
+  --bg-default: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --bg-sunny: linear-gradient(135deg, #ff9a44 0%, #fc6076 100%);
+  --bg-cloudy: linear-gradient(135deg, #757f9a 0%, #d7dde8 100%);
+  --bg-rain: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+  --bg-snow: linear-gradient(135deg, #e6dada 0%, #74ebd5 100%);
+  --bg-thunder: linear-gradient(135deg, #29323c 0%, #485563 100%);
+  --bg-night: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  --bg-mist: linear-gradient(135deg, #606c88 0%, #3f4c6b 100%);
+
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  --text-light: #ffffff;
+  --text-muted-light: rgba(255, 255, 255, 0.75);
+
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --transition-bg: background 1.2s ease-in-out;
+}
+
+/* ============================================
+   Base
+   ============================================ */
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-light);
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-default);
+  background-size: cover;
+  background-attachment: fixed;
+  transition: var(--transition-bg);
+  overflow-x: hidden;
+}
+
+/* Dynamic weather backgrounds */
+body.weather-default    { background: var(--bg-default); }
+body.weather-sunny      { background: var(--bg-sunny); }
+body.weather-cloudy     { background: var(--bg-cloudy); }
+body.weather-rain       { background: var(--bg-rain); }
+body.weather-snow       { background: var(--bg-snow); color: #1f2a3d; }
+body.weather-thunder    { background: var(--bg-thunder); }
+body.weather-night      { background: var(--bg-night); }
+body.weather-mist       { background: var(--bg-mist); }
+
+/* Dark mode overrides */
+body.dark-mode {
+  background: var(--bg-night) !important;
+  color: var(--text-light);
+}
+body.dark-mode .glass-card {
+  background: rgba(15, 32, 39, 0.55);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  opacity: 0.9;
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text-light);
+  letter-spacing: -0.01em;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.text-muted-light { color: var(--text-muted-light) !important; }
+
+/* ============================================
+   Navbar / Glass Nav
+   ============================================ */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.unit-toggle .btn-unit {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-light);
+  border: 1px solid var(--glass-border);
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  transition: all 0.25s ease;
+}
+.unit-toggle .btn-unit.active,
+.unit-toggle .btn-unit:hover {
+  background: var(--text-light);
+  color: #0f2027;
+}
+
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-light);
+  border: 1px solid var(--glass-border);
+  width: 40px;
+  height: 38px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+.theme-toggle:hover {
+  background: var(--text-light);
+  color: #0f2027;
+  transform: rotate(15deg);
+}
+
+/* ============================================
+   Glass Card
+   ============================================ */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+}
+
+/* ============================================
+   Search Bar
+   ============================================ */
+.search-wrapper { max-width: 640px; }
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  border-radius: 50px;
+  gap: 0.25rem;
+}
+
+.search-icon {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin-left: 0.75rem;
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  font-size: 1rem;
+  box-shadow: none !important;
+  flex: 1;
+}
+.search-input::placeholder { color: var(--text-muted-light); }
+.search-input:focus { background: transparent; color: var(--text-light); outline: none; }
+
+.btn-clear,
+.btn-search,
+.btn-location {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text-light);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+.btn-search { background: var(--text-light); color: #0f2027; }
+.btn-search:hover { transform: scale(1.08); }
+.btn-location:hover, .btn-clear:hover {
+  background: var(--text-light);
+  color: #0f2027;
+}
+
+/* ============================================
+   Current Weather Card
+   ============================================ */
+.city-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+}
+
+.condition-icon {
+  font-size: 3rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+/* Icon colors per condition */
+.icon-sun     { color: #ffd93d; }
+.icon-cloud   { color: #d4dce4; }
+.icon-rain    { color: #4ea1ff; }
+.icon-snow    { color: #ffffff; }
+.icon-storm   { color: #b388ff; }
+.icon-mist    { color: #cfd8dc; }
+.icon-night   { color: #ffeaa7; }
+
+.temp-main {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 1;
+}
+.temp-unit {
+  font-size: 0.4em;
+  vertical-align: top;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.condition-text {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 0.5rem 0 0.25rem;
+  text-transform: capitalize;
+}
+
+.feels-like { font-size: 0.9rem; margin-bottom: 0; }
+
+.min-max {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 1rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   Detail Cards
+   ============================================ */
+.detail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 120px;
+}
+.detail-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.detail-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  margin: 0;
+}
+.detail-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* ============================================
+   Forecast Cards
+   ============================================ */
+.forecast-card {
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  transition: transform 0.3s ease;
+}
+.forecast-card:hover { transform: translateY(-6px); }
+.forecast-day {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.forecast-icon {
+  font-size: 2.25rem;
+  margin: 0.5rem 0;
+}
+.forecast-temps {
+  display: flex;
+  justify-content: space-around;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.forecast-temps .max { color: #ffd93d; }
+.forecast-temps .min { opacity: 0.75; }
+
+/* ============================================
+   Error State
+   ============================================ */
+.error-illustration { width: 220px; max-width: 80%; }
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer-link {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+}
+.footer-link:hover { color: #ffd93d; }
+
+/* ============================================
+   Animations
+   ============================================ */
+.fade-in { animation: fadeIn 0.7s ease both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 575.98px) {
+  .search-bar { padding: 0.3rem; }
+  .btn-clear, .btn-search, .btn-location { width: 36px; height: 36px; }
+  .city-name { font-size: 1.4rem; }
+  .condition-icon { font-size: 2.4rem; }
+  .detail-card { min-height: 100px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
